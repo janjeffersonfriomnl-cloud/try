@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Aika</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Fraunces for warm editorial serif display and Plus Jakarta Sans for clean readable prose -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind theme extensions for rich romantic pink, rose-quartz, berry, and rose-gold tones
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFF8FA',
+              100: '#FDEFF3',
+              200: '#FADCE5',
+            },
+            blush: {
+              100: '#FDE4EC',
+              200: '#F9C4D4',
+              300: '#F29AB5',
+              500: '#C94E76',
+            },
+            amberwarm: {
+              100: '#FDE8EF',
+              200: '#F5B8CC',
+              400: '#D96B90',
+              600: '#9E375B',
+            },
+            cocoa: {
+              900: '#3B1D28',
+              700: '#5D2F40',
+              500: '#884E64',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom animations, layered pink ambiance, and dainty romantic styling */
+    @keyframes gentleFloatUp {
+      0% {
+        transform: translateY(105vh) translateX(0px) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--max-opacity, 0.62);
+      }
+      50% {
+        transform: translateY(50vh) translateX(var(--sway, 18px)) rotate(14deg) scale(1.04);
+      }
+      88% {
+        opacity: var(--max-opacity, 0.62);
+      }
+      100% {
+        transform: translateY(-12vh) translateX(calc(var(--sway, 18px) * -0.6)) rotate(-12deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    @keyframes twinklePulse {
+      0%, 100% {
+        transform: scale(0.75) rotate(0deg);
+        opacity: 0.28;
+      }
+      50% {
+        transform: scale(1.3) rotate(45deg);
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes pinkAuraShift {
+      0%, 100% {
+        filter: hue-rotate(0deg) saturate(1);
+        transform: scale(1);
+      }
+      50% {
+        filter: hue-rotate(-6deg) saturate(1.08);
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes cardEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% {
+        transform: scaleY(1) rotate(-1deg);
+        filter: drop-shadow(0 0 9px rgba(244, 114, 182, 0.65));
+      }
+      50% {
+        transform: scaleY(1.08) rotate(1.5deg);
+        filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.85));
+      }
+    }
+
+    @keyframes coverFloat {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-6px) scale(1.015);
+      }
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 14% 14%, rgba(244, 114, 182, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 86% 16%, rgba(251, 182, 206, 0.48) 0%, transparent 50%),
+        radial-gradient(circle at 50% 92%, rgba(219, 39, 119, 0.16) 0%, transparent 58%),
+        linear-gradient(155deg, #FFE8F0 0%, #FAD0DF 44%, #F5B8CE 78%, #FDE2EC 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #3B1D28;
+    }
+
+    /* Soft shifting pink ambient glow overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -10%;
+      background:
+        radial-gradient(circle at 75% 72%, rgba(249, 168, 212, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 22% 78%, rgba(255, 228, 238, 0.55) 0%, transparent 48%);
+      animation: pinkAuraShift 14s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -80px;
+      animation: gentleFloatUp var(--duration, 16s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      will-change: transform, opacity;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFFFFF 0%, #F472B6 55%, transparent 100%);
+      animation: twinklePulse var(--twinkle-duration, 3.6s) ease-in-out infinite;
+      animation-delay: var(--twinkle-delay, 0s);
+      pointer-events: none;
+    }
+
+    .card-reveal {
+      animation: cardEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cover-float {
+      animation: coverFloat 4.2s ease-in-out infinite;
+    }
+
+    /* Smooth fade-out transition for the opening prompt screen */
+    #opening-gate {
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #opening-gate.is-dismissed {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.98);
+      pointer-events: none;
+    }
+
+    /* Main card starts gently tucked until opened */
+    #birthday-card-shell {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+      pointer-events: none;
+    }
+
+    #birthday-card-shell.is-revealed {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .note-paragraph {
+      transition: background-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .note-paragraph:hover {
+      background-color: rgba(253, 228, 236, 0.42);
+      box-shadow: 0 8px 24px -12px rgba(201, 78, 118, 0.25);
+    }
+
+    .candle-flame {
+      transform-origin: bottom center;
+      animation: flameFlicker 2.2s ease-in-out infinite;
+    }
+
+    /* Smooth accordion-like reveal for the closing note */
+    .closing-note-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .closing-note-wrapper.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .closing-note-inner {
+      overflow: hidden;
+    }
+
+    /* Confetti canvas sits above background, below interactive controls */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      body::before,
+      .floating-item,
+      .sparkle-dot,
+      .card-reveal,
+      .cover-float,
+      .candle-flame {
+        animation: none !important;
+      }
+      #opening-gate,
+      #birthday-card-shell {
+        transition-duration: 0.01ms !important;
+      }
+      .floating-item {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush-200 selection:text-cocoa-900">
+
+  <!-- Gentle background layer for floating hearts, mini bows, stars, and warm sparkles -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Full-viewport confetti canvas for the birthday wish celebration -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hidden audio element pointing to your Last Night on Earth MP3 file -->
+  <div id="hidden-music-stage" aria-hidden="true" style="position: fixed; width: 1px; height: 1px; left: -9999px; top: -9999px; overflow: hidden; opacity: 0; pointer-events: none;">
+    <audio id="bg-audio" loop preload="auto" playsinline>
+      <source src="[Sub Thai] Last Night on Earth - Green Day.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- Opening Cover / Gate Screen ("HAPPY BIRTHDAY" + "Do you wish to open your birthday card?") -->
+  <section
+    id="opening-gate"
+    aria-label="Birthday card invitation"
+    class="relative z-20 min-h-screen w-full px-4 sm:px-6 py-12 flex items-center justify-center"
+  >
+    <div class="cover-float relative w-full max-w-lg rounded-[2.25rem] bg-cream-50/92 backdrop-blur-md border border-blush-300/75 ring-1 ring-white/85 shadow-[0_26px_80px_-16px_rgba(158,55,91,0.28)] px-7 py-10 sm:px-11 sm:py-12 text-center">
+      <!-- Top Ribbon Accent -->
+      <div class="flex justify-center -mt-14 sm:-mt-16 mb-4" aria-hidden="true">
+        <div class="inline-flex items-center justify-center rounded-full bg-cream-50 border border-blush-200 px-4 py-1.5 shadow-sm">
+          <svg class="w-9 h-6 text-blush-500" viewBox="0 0 64 44" fill="none">
+            <path d="M32 22C24 11 10 8 7 17C4 26 18 30 32 22Z" fill="#F49AB6" stroke="#C94E76" stroke-width="2" />
+            <path d="M32 22C40 11 54 8 57 17C60 26 46 30 32 22Z" fill="#F49AB6" stroke="#C94E76" stroke-width="2" />
+            <path d="M29 25L21 40L27 37L31 41L32 26" fill="#E37698" stroke="#C94E76" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M35 25L43 40L37 37L33 41L32 26" fill="#E37698" stroke="#C94E76" stroke-width="1.8" stroke-linejoin="round" />
+            <rect x="28" y="18" width="8" height="8" rx="3" fill="#C94E76" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blush-100/90 border border-blush-200 text-cocoa-700 text-xs font-medium tracking-wide mb-4">
+        <span>✦</span>
+        <span>For Aika · Special Delivery</span>
+        <span>✦</span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-cocoa-900 leading-[1.12]">
+        HAPPY <span class="italic text-blush-500">BIRTHDAY</span>
+      </h1>
+
+      <p class="mt-4 text-base sm:text-lg text-cocoa-700 font-normal leading-relaxed">
+        Do you wish to open your birthday card?
+      </p>
+
+      <div class="mt-7 flex justify-center">
+        <button
+          id="open-card-btn"
+          type="button"
+          class="group inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-2xl bg-gradient-to-r from-blush-500 via-[#DF6C92] to-[#F49AB6] text-white font-semibold text-base shadow-lg shadow-blush-500/30 hover:shadow-xl hover:shadow-blush-500/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blush-200 cursor-pointer"
+        >
+          <span>Open</span>
+          <svg class="w-4 h-4 fill-current transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Centered Birthday Card Container -->
+  <main id="birthday-card-shell" aria-hidden="true" class="hidden relative z-10 w-full px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-24 justify-center">
+    <article
+      class="relative w-full max-w-2xl rounded-[2rem] bg-cream-50/92 backdrop-blur-md border border-blush-300/65 ring-1 ring-white/80 shadow-[0_24px_75px_-15px_rgba(158,55,91,0.22)] px-6 py-9 sm:px-11 sm:py-14"
+    >
+      <!-- Top Dainty Ribbon & Bow Flourish -->
+      <div class="flex justify-center -mt-12 sm:-mt-16 mb-3" aria-hidden="true">
+        <div class="inline-flex items-center justify-center rounded-full bg-cream-50 border border-blush-200 px-3.5 py-1.5 shadow-sm">
+          <svg class="w-8 h-6 text-blush-500" viewBox="0 0 64 44" fill="none">
+            <path d="M32 22C24 11 10 8 7 17C4 26 18 30 32 22Z" fill="#F49AB6" stroke="#C94E76" stroke-width="2" />
+            <path d="M32 22C40 11 54 8 57 17C60 26 46 30 32 22Z" fill="#F49AB6" stroke="#C94E76" stroke-width="2" />
+            <path d="M29 25L21 40L27 37L31 41L32 26" fill="#E37698" stroke="#C94E76" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M35 25L43 40L37 37L33 41L32 26" fill="#E37698" stroke="#C94E76" stroke-width="1.8" stroke-linejoin="round" />
+            <rect x="28" y="18" width="8" height="8" rx="3" fill="#C94E76" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Top Cozy Header Badge & Candle Emblem -->
+      <header class="text-center mb-8 sm:mb-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-100/95 border border-blush-200/90 text-cocoa-700 text-xs sm:text-sm font-medium tracking-wide mb-5 shadow-2xs">
+          <svg class="w-4 h-4 text-blush-500 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span>A Little Birthday Note For You</span>
+        </div>
+
+        <!-- Warm Candlelight SVG Accent -->
+        <div class="flex justify-center mb-4" aria-hidden="true">
+          <svg class="w-10 h-12" viewBox="0 0 48 58" fill="none">
+            <circle cx="24" cy="14" r="12" fill="#F9A8D4" fill-opacity="0.38" />
+            <g class="candle-flame">
+              <path
+                d="M24 4C24 4 18.5 10.5 18.5 15.2C18.5 18.3 20.96 20.8 24 20.8C27.04 20.8 29.5 18.3 29.5 15.2C29.5 10.5 24 4 24 4Z"
+                fill="#EC4899"
+              />
+              <path
+                d="M24 10.5C24 10.5 21.3 13.8 21.3 15.9C21.3 17.4 22.5 18.6 24 18.6C25.5 18.6 26.7 17.4 26.7 15.9C26.7 13.8 24 10.5 24 10.5Z"
+                fill="#FDE68A"
+              />
+            </g>
+            <line x1="24" y1="20.8" x2="24" y2="24.5" stroke="#5D2F40" stroke-width="1.8" stroke-linecap="round" />
+            <rect x="17" y="24.5" width="14" height="25" rx="5" fill="#F8C2D4" stroke="#D96B90" stroke-width="1.2" />
+            <path d="M20.5 24.5V31.5C20.5 32.6 19.6 33.5 18.5 33.5" stroke="#FFF8FA" stroke-width="2" stroke-linecap="round" />
+            <ellipse cx="24" cy="52.5" rx="11" ry="2.5" fill="#5D2F40" fill-opacity="0.14" />
+          </svg>
+        </div>
+
+        <!-- Heartfelt Birthday Headline with Dainty Pink Flourishes -->
+        <div class="flex items-center justify-center gap-2.5 sm:gap-4">
+          <span class="text-blush-300 text-lg sm:text-xl select-none" aria-hidden="true">❀</span>
+          <h1 class="font-display text-4xl sm:text-5xl md:text-[3.35rem] font-semibold tracking-tight text-cocoa-900 leading-[1.15]">
+            Happy Birthday, <span class="italic text-blush-500">Aika</span>
+          </h1>
+          <span class="text-blush-300 text-lg sm:text-xl select-none" aria-hidden="true">❀</span>
+        </div>
+      </header>
+
+      <!-- Decorative Pink & Star Flourish Divider -->
+      <div class="flex items-center justify-center gap-3 my-7 sm:my-8" aria-hidden="true">
+        <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-blush-300"></span>
+        <span class="text-blush-500 text-xs">♡</span>
+        <span class="text-amberwarm-400 text-sm">✦</span>
+        <span class="text-blush-500 text-xs">♡</span>
+        <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-blush-300"></span>
+      </div>
+
+      <!-- Exact Custom Birthday Note Verbatim -->
+      <section aria-label="Birthday letter for Aika" class="space-y-6">
+        <p
+          id="birthday-note"
+          class="note-paragraph rounded-2xl px-3 py-2 sm:px-4 sm:py-3 -mx-3 sm:-mx-4 text-base sm:text-[1.08rem] leading-[1.9] sm:leading-[1.95] text-cocoa-900/95 font-normal tracking-[0.005em] whitespace-pre-line"
+        >HAPPY BIRTHDAY AIKA!! I just wanted to take a moment today to tell you na I genuinely wish you the absolute best day. You deserve to feel appreciated, and surrounded by nothing but good energy not just today, but every single day. I know na hindi kita masasamahan to celebrate your birthday in person this time, and honestly, I wish I could be there. Pero kahit wala ako physically today, I really hope you know na I’ll always be here for you no matter what. Whenever you wanna say something, share random kwentos, yap about your day, or rant when life gets overwhelming literally anything at all I’m always one message away and ready to listen. I won’t go anywhere, i hope you know that you’ll forever have me in your corner, and I’ll always stick with you through the good days and the messy ones, okay? You can always rely on me whenever something happens, or even if you just need company, I’ll be there ASAP. Please don’t ever forget that. Sasamahan kita kahit saan, kasi I genuinely have so much fun spending time with you. Being around you always feels effortless and fun, and I really hope you feel the same way too. I'm super grateful for all our moments together, and I can't wait for all the future hangouts and memories we'll get to make. You truly deserve all the happiness, peace, and good things this world has to offer today and always. Enjoy your special day to the fullest, eat good food, and take care of yourself! Anyway, happy, happy birthday ulit!</p>
+      </section>
+
+      <!-- Final Birthday Wish Interactive Action -->
+      <div class="mt-10 sm:mt-12 pt-8 border-t border-blush-200/80 flex flex-col items-center text-center">
+        <p class="text-xs sm:text-sm uppercase tracking-widest text-cocoa-500 font-medium mb-4">
+          One Final Birthday Wish
+        </p>
+
+        <button
+          id="wish-button"
+          type="button"
+          class="group relative inline-flex items-center justify-center gap-2.5 px-7 py-4 sm:px-9 sm:py-4 rounded-2xl bg-gradient-to-r from-blush-500 via-[#DF6C92] to-[#F49AB6] text-white font-semibold text-sm sm:text-base shadow-lg shadow-blush-500/25 hover:shadow-xl hover:shadow-blush-500/35 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blush-200 cursor-pointer"
+        >
+          <svg class="w-5 h-5 fill-current transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l2.39 6.86L21.5 11l-7.11 2.14L12 20l-2.39-6.86L2.5 11l7.11-2.14L12 2z" />
+          </svg>
+          <span id="wish-button-label">Make a Birthday Wish for Aika</span>
+        </button>
+
+        <!-- Smoothly Revealed Warm Closing Note -->
+        <div id="closing-note-wrapper" class="closing-note-wrapper w-full mt-6" aria-live="polite">
+          <div class="closing-note-inner">
+            <div class="rounded-2xl bg-gradient-to-br from-blush-100/90 via-cream-100 to-blush-200/60 border border-blush-300/75 px-6 py-6 sm:px-8 sm:py-7 text-cocoa-900 shadow-inner">
+              <p class="font-display italic text-xl sm:text-2xl text-cocoa-900 mb-2.5">
+                Here’s to you, Aika—today and always.
+              </p>
+              <p class="text-sm sm:text-base leading-relaxed text-cocoa-700 max-w-lg mx-auto">
+                I hope everything goes your way everyday. No matter the distance or the busy days ahead, I’m always cheering for you, always listening, and always looking forward to make more memories together Happy birthday again!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    /**
+     * 1. AMBIENT FLOATING PINK HEARTS, MINI BOWS, STARS & SPARKLES GENERATOR
+     * Populates non-intrusive pink-themed floating motifs and warm sparkles.
+     */
+    (function initAmbientDecor() {
+      const layer = document.getElementById('ambient-layer');
+      if (!layer) return;
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      const pinkPalette = ['#F472B6', '#EC4899', '#F9A8D4', '#E11D48', '#FBCFE8'];
+      const itemCount = window.innerWidth < 640 ? 12 : 18;
+
+      function createMotifSvg(kind, color) {
+        if (kind === 'bow') {
+          return `
+            <svg viewBox="0 0 36 28" fill="none" width="100%" height="100%">
+              <path d="M18 14C13 7 4 6 3 12C2 18 11 20 18 14Z" fill="${color}" fill-opacity="0.85" />
+              <path d="M18 14C23 7 32 6 33 12C34 18 25 20 18 14Z" fill="${color}" fill-opacity="0.85" />
+              <path d="M16 16L11 25L15 23L17.5 26L18 16" fill="${color}" />
+              <path d="M20 16L25 25L21 23L18.5 26L18 16" fill="${color}" />
+              <circle cx="18" cy="14" r="2.6" fill="#FFF8FA" />
+            </svg>
+          `;
+        }
+        if (kind === 'star') {
+          return `
+            <svg viewBox="0 0 24 24" fill="${color}" width="100%" height="100%">
+              <path d="M12 2l2.6 6.8L22 10l-5.5 4.7L18.2 22 12 18l-6.2 4 1.7-7.3L2 10l7.4-1.2L12 2z" />
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 24 24" fill="${color}" width="100%" height="100%">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        `;
+      }
+
+      for (let i = 0; i < itemCount; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-item';
+
+        const motifKinds = ['heart', 'bow', 'star', 'heart'];
+        const kind = motifKinds[i % motifKinds.length];
+        const leftPercent = (i / itemCount) * 94 + Math.random() * 5;
+        const size = kind === 'bow' ? 20 + Math.random() * 10 : 14 + Math.random() * 13;
+        const duration = 15 + Math.random() * 12;
+        const delay = -(Math.random() * duration);
+        const sway = (Math.random() > 0.5 ? 1 : -1) * (14 + Math.random() * 20);
+        const maxOpacity = (0.3 + Math.random() * 0.32).toFixed(2);
+        const color = pinkPalette[i % pinkPalette.length];
+
+        el.style.left = `${leftPercent}%`;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.setProperty('--duration', `${duration}s`);
+        el.style.setProperty('--delay', `${delay}s`);
+        el.style.setProperty('--sway', `${sway}px`);
+        el.style.setProperty('--max-opacity', maxOpacity);
+        el.innerHTML = createMotifSvg(kind, color);
+
+        layer.appendChild(el);
+      }
+
+      const sparkleCount = window.innerWidth < 640 ? 16 : 26;
+      for (let j = 0; j < sparkleCount; j++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle-dot';
+
+        const dotSize = 4 + Math.random() * 6;
+        dot.style.width = `${dotSize}px`;
+        dot.style.height = `${dotSize}px`;
+        dot.style.left = `${Math.random() * 98}%`;
+        dot.style.top = `${Math.random() * 98}%`;
+        dot.style.setProperty('--twinkle-duration', `${2.8 + Math.random() * 3.5}s`);
+        dot.style.setProperty('--twinkle-delay', `${Math.random() * 4}s`);
+
+        layer.appendChild(dot);
+      }
+    })();
+
+    /**
+     * 2. CONFETTI CELEBRATION ENGINE (RESPONSIVE CANVAS)
+     * Renders pink, rose-gold, white, and gold confetti pieces and hearts on wish click.
+     */
+    const ConfettiSystem = (function () {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      let particles = [];
+      let animationFrameId = null;
+
+      const palette = ['#EC4899', '#F472B6', '#FBCFE8', '#FFFFFF', '#FBBF24', '#E11D48', '#F9A8D4'];
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function createBurst(count = 130) {
+        if (!ctx || !canvas) return;
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const originX = width * 0.5;
+        const originY = height * 0.68;
+        const shapes = ['rect', 'circle', 'heart'];
+
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 1.15;
+          const speed = 5 + Math.random() * 11;
+          particles.push({
+            x: originX + (Math.random() - 0.5) * 80,
+            y: originY + (Math.random() - 0.5) * 30,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.5,
+            size: 7 + Math.random() * 8,
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.18,
+            color: palette[i % palette.length],
+            shape: shapes[i % shapes.length],
+            gravity: 0.22 + Math.random() * 0.1,
+            drag: 0.988,
+            swayPhase: Math.random() * Math.PI * 2,
+            opacity: 1,
+            fadeRate: 0.0055 + Math.random() * 0.0045
+          });
+        }
+
+        if (!animationFrameId) {
+          render();
+        }
+      }
+
+      function drawHeart(x, y, size, rotation, color, opacity) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = Math.max(0, opacity);
+        ctx.fillStyle = color;
+
+        const s = size * 0.55;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.6);
+        ctx.bezierCurveTo(-s * 1.2, -s * 0.4, -s * 0.6, -s * 1.4, 0, -s * 0.5);
+        ctx.bezierCurveTo(s * 0.6, -s * 1.4, s * 1.2, -s * 0.4, 0, s * 0.6);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function render() {
+        if (!ctx || !canvas) return;
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        ctx.clearRect(0, 0, width, height);
+
+        const nextParticles = [];
+        for (const p of particles) {
+          p.swayPhase += 0.08;
+          p.vx = p.vx * p.drag + Math.sin(p.swayPhase) * 0.12;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.vRot;
+          p.opacity -= p.fadeRate;
+
+          if (p.opacity > 0.02 && p.y < height + 40) {
+            if (p.shape === 'heart') {
+              drawHeart(p.x, p.y, p.size, p.rotation, p.color, p.opacity);
+            } else {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rotation);
+              ctx.globalAlpha = Math.max(0, p.opacity);
+              ctx.fillStyle = p.color;
+              if (p.shape === 'circle') {
+                ctx.beginPath();
+                ctx.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+                ctx.fill();
+              } else {
+                ctx.fillRect(-p.size * 0.5, -p.size * 0.32, p.size, p.size * 0.64);
+              }
+              ctx.restore();
+            }
+            nextParticles.push(p);
+          }
+        }
+
+        particles = nextParticles;
+
+        if (particles.length > 0) {
+          animationFrameId = requestAnimationFrame(render);
+        } else {
+          animationFrameId = null;
+          ctx.clearRect(0, 0, width, height);
+        }
+      }
+
+      return { createBurst };
+    })();
+
+    /**
+     * 3. BIRTHDAY WISH BUTTON & CLOSING NOTE REVEAL
+     */
+    (function initWishInteraction() {
+      const wishBtn = document.getElementById('wish-button');
+      const wishLabel = document.getElementById('wish-button-label');
+      const closingWrapper = document.getElementById('closing-note-wrapper');
+
+      if (!wishBtn || !closingWrapper) return;
+
+      let wishCount = 0;
+
+      wishBtn.addEventListener('click', () => {
+        wishCount += 1;
+        ConfettiSystem.createBurst(wishCount === 1 ? 140 : 95);
+
+        if (!closingWrapper.classList.contains('is-open')) {
+          closingWrapper.classList.add('is-open');
+          setTimeout(() => {
+            closingWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 180);
+        }
+
+        if (wishLabel) {
+          wishLabel.textContent = wishCount === 1
+            ? 'Wish Sent! Celebrate Again'
+            : `Another Wish Sent (${wishCount}x)`;
+        }
+      });
+    })();
+
+    /**
+     * 4. HIDDEN BACKGROUND MUSIC ("Last Night on Earth" MP3)
+     * Plays the MP3 file directly when the user clicks "Open", with a synth fallback
+     * only if the MP3 file cannot be loaded (for example, if opened without the MP3 alongside it).
+     */
+    const MusicController = (function initHiddenBackgroundMusic() {
+      const audioEl = document.getElementById('bg-audio');
+
+      let isStarted = false;
+      let audioCtx = null;
+      let masterGain = null;
+      let warmthFilter = null;
+      let schedulerTimer = null;
+      let noteStep = 0;
+
+      const N = {
+        F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, C4: 261.63, D4: 293.66, E4: 329.63,
+        F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46,
+        _: 0
+      };
+
+      const melodySequence = [
+        [N.F3, N.A4, 0.48], [N.C4, N.A4, 0.48], [N.F3, N.G4, 0.48], [N.C4, N.F4, 0.48],
+        [N.D4, N.A4, 0.48], [N.A3, N.C5, 0.48], [N.D4, N.A4, 0.48], [N.A3, N.G4, 0.48],
+        [N.Bb3, N.F4, 0.48], [N.F3, N.G4, 0.48], [N.Bb3, N.A4, 0.48], [N.F3, N.Bb4, 0.48],
+        [N.C4, N.C5, 0.48], [N.G3, N.A4, 0.48], [N.C4, N.G4, 0.48], [N.G3, N.E4, 0.48],
+        [N.F3, N.F5, 0.52], [N.C4, N.E5, 0.48], [N.F3, N.D5, 0.48], [N.C4, N.C5, 0.48],
+        [N.D4, N.A4, 0.52], [N.A3, N.C5, 0.48], [N.D4, N.D5, 0.48], [N.A3, N.C5, 0.48],
+        [N.Bb3, N.Bb4, 0.52], [N.F3, N.A4, 0.48], [N.Bb3, N.G4, 0.48], [N.F3, N.F4, 0.48],
+        [N.C4, N.G4, 0.52], [N.G3, N.A4, 0.48], [N.F3, N.F4, 0.72], [N.C4, N._, 0.36]
+      ];
+
+      function ensureAudioContext() {
+        try {
+          if (!audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioCtx();
+
+            warmthFilter = audioCtx.createBiquadFilter();
+            warmthFilter.type = 'lowpass';
+            warmthFilter.frequency.setValueAtTime(1950, audioCtx.currentTime);
+            warmthFilter.Q.setValueAtTime(0.7, audioCtx.currentTime);
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.32, audioCtx.currentTime + 1.2);
+
+            warmthFilter.connect(masterGain);
+            masterGain.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+        } catch (err) {
+          // Ignore Web Audio errors if restricted by browser policy
+        }
+      }
+
+      function triggerPluckNote(freq, startTime, duration, peakGain, waveType) {
+        if (!freq || !audioCtx || !warmthFilter) return;
+
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+
+        osc.type = waveType || 'triangle';
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        const attack = 0.025;
+        const release = Math.max(0.18, duration * 1.35);
+
+        env.gain.setValueAtTime(0.0001, startTime);
+        env.gain.linearRampToValueAtTime(peakGain, startTime + attack);
+        env.gain.exponentialRampToValueAtTime(0.0001, startTime + attack + release);
+
+        osc.connect(env);
+        env.connect(warmthFilter);
+
+        osc.start(startTime);
+        osc.stop(startTime + attack + release + 0.04);
+      }
+
+      function scheduleNextNote() {
+        if (!isStarted || !audioCtx) return;
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+
+        const [bassFreq, melodyFreq, dur] = melodySequence[noteStep % melodySequence.length];
+        noteStep += 1;
+
+        const now = audioCtx.currentTime;
+        triggerPluckNote(bassFreq, now, dur * 1.2, 0.14, 'sine');
+        if (melodyFreq) {
+          triggerPluckNote(melodyFreq, now, dur, 0.13, 'triangle');
+          triggerPluckNote(melodyFreq * 2, now + 0.01, dur * 0.55, 0.025, 'sine');
+        }
+
+        clearTimeout(schedulerTimer);
+        schedulerTimer = setTimeout(scheduleNextNote, dur * 1000);
+      }
+
+      function startSynthFallback() {
+        ensureAudioContext();
+        clearTimeout(schedulerTimer);
+        scheduleNextNote();
+      }
+
+      function playMusic() {
+        try {
+          isStarted = true;
+          if (audioEl) {
+            audioEl.volume = 0.65;
+            const playPromise = audioEl.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise.catch(() => {
+                startSynthFallback();
+              });
+            }
+          } else {
+            startSynthFallback();
+          }
+        } catch (err) {
+          startSynthFallback();
+        }
+      }
+
+      return { playMusic };
+    })();
+
+    /**
+     * 5. OPENING COVER SCREEN ("Open" BUTTON -> REVEAL CARD + START HIDDEN MUSIC)
+     */
+    (function initOpeningGate() {
+      const openBtn = document.getElementById('open-card-btn');
+      const gate = document.getElementById('opening-gate');
+      const cardShell = document.getElementById('birthday-card-shell');
+
+      function revealCardNow() {
+        if (cardShell) {
+          cardShell.classList.remove('hidden');
+          cardShell.classList.add('is-revealed');
+          cardShell.style.display = 'flex';
+          cardShell.style.opacity = '1';
+          cardShell.style.visibility = 'visible';
+          cardShell.style.transform = 'translateY(0) scale(1)';
+          cardShell.style.pointerEvents = 'auto';
+          cardShell.setAttribute('aria-hidden', 'false');
+        }
+
+        if (gate) {
+          gate.classList.add('is-dismissed');
+          gate.style.opacity = '0';
+          gate.style.pointerEvents = 'none';
+          setTimeout(() => {
+            if (gate) {
+              gate.classList.add('hidden');
+              gate.style.display = 'none';
+            }
+          }, 560);
+        }
+
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (scrollErr) {
+          // Ignore scroll errors in restricted contexts
+        }
+      }
+
+      if (!openBtn) return;
+
+      openBtn.addEventListener('click', (event) => {
+        if (event) {
+          event.preventDefault();
+        }
+
+        revealCardNow();
+
+        try {
+          if (typeof MusicController !== 'undefined' && MusicController && typeof MusicController.playMusic === 'function') {
+            MusicController.playMusic();
+          }
+        } catch (audioErr) {
+          // Ignore audio errors so the card remains open and interactive
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
